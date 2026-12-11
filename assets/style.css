@@ -1431,4 +1431,10 @@ img{max-width:100%}
 @media (max-width:640px){.ts-brand{gap:8px}.ts-logo svg{height:13px}.ts-brand .ts-sep{height:16px}}
 /* 加上標誌後導覽列比版心寬一些；視窗較窄時只留標誌，連結才放得下 */
 .nav-in{max-width:1200px}
-@media (max-width:1180px){.ts-brand .ts-sep,.ts-brand .nav-brand{display:none}}
+.ts-brand .nav-brand{display:none} /* 頁首選單容器固定寬度，放站名會擠掉選單項目；站名已在主視覺標題 */
+
+/* 左上角「‹ GO Jira」返回官網按鈕：TITANSOFT ｜ ‹ GO Jira  站名 */
+.gj-back{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 11px 0 7px;border-radius:999px;background:#e9f2ff;color:#0c66e4;font-size:13px;font-weight:700;letter-spacing:.01em;line-height:1;text-decoration:none;white-space:nowrap;flex:none;transition:background-color .15s,color .15s}
+.gj-back:hover{background:#cce0ff;color:#0055cc;text-decoration:none}
+.gj-back svg{width:14px;height:14px;flex:none}
+@media (max-width:640px){.ts-brand .ts-logo,.ts-brand .ts-sep{display:none}.gj-back{height:26px;font-size:12px}}
