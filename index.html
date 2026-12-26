@@ -72,7 +72,7 @@
    "description": "比較 Atlassian Guard Standard 與 Premium 的功能差異、真實外洩場景的處理深度、依不重複使用者計價的級距，以及導入前置作業與計費認定。",
    "inLanguage": "zh-Hant-TW",
    "datePublished": "2026-09-04",
-   "dateModified": "2026-09-05",
+   "dateModified": "2026-12-26",
    "author": {
     "@id": "https://atlassianguard.com/#org"
    },
@@ -142,7 +142,7 @@
      "name": "資料外洩防護的偵測範圍有哪些已知限制？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "內容掃描目前針對頁面與議題的文字內容，有三項已知的涵蓋限制：不執行光學文字辨識、不涵蓋附件檔案內容，且尚未支援 Confluence Whiteboard。以掃描檔或附件形式流通敏感資料的組織，實際覆蓋率會低於偵測項目數所呈現的水準，此差距須於概念驗證階段實測確認。"
+      "text": "內容掃描目前針對頁面與議題的文字內容，有三項已知的涵蓋限制：只掃描新上傳的附件（上限 5 MB，壓縮檔除外），既有附件不在範圍內；圖片中的文字僅在啟用特定偵測時才會擷取；尚未支援 Confluence Whiteboard。以掃描檔或舊附件形式流通敏感資料的組織，實際覆蓋率會低於偵測項目數所呈現的水準，此差距須於概念驗證階段實測確認。"
      }
     },
     {
@@ -462,7 +462,7 @@
                 <span class="tag std">Standard · Premium</span>
                 <b>揭露異常行為</b>
                 <p>以稽核記錄檢視 Atlassian Cloud 上跨產品的活動歷程。</p>
-                <p class="scr">組織層級的 Audit log，可依日期、活動類型、行為者與來源 IP 位址交叉篩選，記錄範圍涵蓋過去 180 天，並可整批匯出。</p>
+                <p class="scr">組織層級的 Audit log，可依日期、活動類型、行為者與來源 IP 位址交叉篩選，訂閱 Guard 後可查詢過去 365 天的紀錄（未訂閱為 180 天），並可整批匯出。</p>
               </figcaption>
             </figure>
 
@@ -572,7 +572,7 @@
             <rect x="34" y="27" width="9" height="4" fill="#FFA902"/>
           </svg>
           <h3>身分識別提供者</h3>
-        <p>透過 SAML（Security Assertion Markup Language）或 OIDC（OpenID Connect）串接，並以 SCIM 同步帳號的建立與停用。</p>
+        <p>透過 SAML（Security Assertion Markup Language）串接，並以 SCIM 同步帳號的建立與停用。</p>
         <ul><li><svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z" fill="#00297A"/></svg>Okta</li><li><svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 2.6 21h5.6L12 12.4Z" fill="#50B0E8"/><path d="M12 2.2 21.4 21h-5.6L12 12.4Z" fill="#0F6CBD"/><path d="M12 12.4 15.8 21H8.2Z" fill="#2E8FD8"/></svg>Microsoft Entra ID</li><li><svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65Z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>Google Workspace</li></ul>
       </div>
       <div class="integ-col">
@@ -692,7 +692,7 @@
           <tr><td class="feat">跨產品的組織層級稽核記錄<span class="feat-en">（Organization audit log）</span><small>涵蓋所有站台，而非單一產品的操作記錄</small><details class="more"><summary>詳細說明</summary><p>單一產品的稽核記錄僅涵蓋該站台內的操作。組織層級稽核記錄集中保留跨所有站台與產品的管理事件，包括權限變更、政策調整與帳號異動，可作為稽核程序中的統一舉證來源。</p></details></td><td class="v v-list"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem v-list">Standard／Premium</td></tr>
           <tr><td class="feat">行動應用程式管理<span class="feat-en">（Mobile app management (MAM)）</span><small>限制截圖、螢幕錄影與檔案下載</small><details class="more"><summary>詳細說明</summary><p>在不導入完整 MDM（Mobile Device Management，行動裝置管理）的前提下，對 Jira 與 Confluence 行動應用套用資料保護規則，包括禁止截圖與螢幕錄影、限制檔案下載至裝置，以及要求應用層的 PIN 或生物辨識。適用於允許自帶裝置的組織。</p></details></td><td class="v v-list"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem v-list">Standard／Premium</td></tr>
           <tr><td class="feat">資料分類與自動分級<span class="feat-en">（Data classification）</span><details class="more"><summary>詳細說明</summary><p>於組織層級建立 Public、Internal、Confidential、Restricted 四級標籤，套用於 Confluence 頁面與 Jira 議題；自動分級會在內容寫入時比對敏感樣式並套用對應等級。標籤本身不具強制力，須另行建立以分類等級為條件的資料安全政策方能生效。</p></details></td><td class="v v-list"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem v-list">Premium</td></tr>
-          <tr><td class="feat">內容掃描與自訂偵測規則<span class="feat-en">（Content scanning and custom detections）</span><details class="more"><summary>詳細說明</summary><p>提供 60 項以上內建偵測，涵蓋個人資料、金融資訊、憑證與健康資料，並可自訂規則以涵蓋本地格式（例如台灣的身分證字號與統一編號）。支援對既有內容的全站掃描與寫入當下的即時判定。目前不執行光學文字辨識，亦不涵蓋附件內容。</p></details></td><td class="v v-list"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem v-list">Premium</td></tr>
+          <tr><td class="feat">內容掃描與自訂偵測規則<span class="feat-en">（Content scanning and custom detections）</span><details class="more"><summary>詳細說明</summary><p>提供 60 項以上內建偵測，涵蓋個人資料、金融資訊、憑證與健康資料，並可自訂規則以涵蓋本地格式（例如台灣的身分證字號與統一編號）。支援對既有內容的全站掃描與寫入當下的即時判定。新上傳的附件亦會掃描（上限 5 MB），既有附件不在範圍內。</p></details></td><td class="v v-list"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem v-list">Premium</td></tr>
           <tr><td class="feat">異常行為偵測與告警<span class="feat-en">（Anomalous activity detection）</span><details class="more"><summary>詳細說明</summary><p>以規則比對使用者活動，辨識異常登入地點、短時間內的大量頁面匯出、權限異常提升等徵兆，並於數分鐘內產生告警。相較於事後的人工抽查，可在資料實際外流前介入。</p></details></td><td class="v v-list"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem v-list">Premium</td></tr>
           <tr><td class="feat">SIEM 整合與建議修復動作<span class="feat-en">（SIEM integrations and remediation actions）</span><details class="more"><summary>詳細說明</summary><p>稽核記錄與告警可經 Webhook 與 REST API 串流至 Splunk 等資安事件管理平台，納入既有的監控與留存機制。告警本身附帶行為者脈絡與事件時間軸，並提供可直接執行的處置選項：停用帳號、撤銷 API token、遮蔽敏感內容或重新分類。</p></details></td><td class="v v-list"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem v-list">Premium</td></tr>
         </tbody>
@@ -712,7 +712,7 @@
     <p style="margin-bottom:26px">Premium 為疊加於 Standard 之上的方案，並非替代選項。Guard Standard 已內含於 Cloud Enterprise，以及 Teamwork Collection 的 Premium 與 Enterprise 方案；上述訂閱的持有者在升級 Premium 時，僅需補足每位使用者的價差。</p>
 
     <div class="tbl-note">
-      <span><span class="tick sm" aria-hidden="true">✓</span>&nbsp;&nbsp;內含</span><span><span class="dash" aria-hidden="true"></span>&nbsp;&nbsp;未提供</span><span>EA = Early Access</span>
+      <span><span class="tick sm" aria-hidden="true">✓</span>&nbsp;&nbsp;內含</span><span><span class="dash" aria-hidden="true"></span>&nbsp;&nbsp;未提供</span>
     </div>
 
     <div class="tbl-scroll">
@@ -726,7 +726,7 @@
         </thead>
         <tbody>
           <tr class="grp"><th colspan="3" scope="colgroup">身分與存取管理</th></tr>
-          <tr><td class="feat">強制單一登入<span class="feat-en">（Enforced single sign-on (SSO)）</span><small>支援 SAML 與 OIDC，可串接 Okta、Microsoft Entra ID、Google Workspace</small></td><td class="v yes"><span class="tick" role="img" aria-label="支援">✓</span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span></td></tr>
+          <tr><td class="feat">強制單一登入<span class="feat-en">（Enforced single sign-on (SSO)）</span><small>支援 SAML，可串接 Okta、Microsoft Entra ID、Google Workspace；不支援 OpenID Connect</small></td><td class="v yes"><span class="tick" role="img" aria-label="支援">✓</span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span></td></tr>
           <tr><td class="feat">強制兩步驟驗證<span class="feat-en">（Enforced two-step verification）</span></td><td class="v yes"><span class="tick" role="img" aria-label="支援">✓</span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span></td></tr>
           <tr><td class="feat">多組驗證政策<span class="feat-en">（Multiple authentication policies）</span><small>最多 20 組，可分別套用於不同使用者群體，並支援小範圍先行驗證</small></td><td class="v yes"><span class="tick" role="img" aria-label="支援">✓</span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span></td></tr>
           <tr><td class="feat">非計費政策<span class="feat-en">（Non-billable policy）</span><small>將無須納管的帳號排除於 Standard 計費之外</small></td><td class="v yes"><span class="tick" role="img" aria-label="支援">✓</span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span></td></tr>
@@ -761,8 +761,8 @@
           <tr><td class="feat">建議修復動作<span class="feat-en">（Remediation actions）</span><small>停用帳號、遮蔽敏感內容、重新分類</small></td><td class="v"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span></td></tr>
 
           <tr class="grp"><th colspan="3" scope="colgroup">AI 治理</th></tr>
-          <tr><td class="feat">Rovo Chat 提示與回應內容掃描<span class="feat-en">（Rovo Chat prompt and response scanning）</span><small>阻擋或遮蔽出現於 AI 對話中的敏感資料</small></td><td class="v"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span><span class="ea">EA</span></td></tr>
-          <tr><td class="feat">連接器資料安全<span class="feat-en">（Connector data security）</span><small>避免第三方來源的敏感資料被納入 Teamwork Graph</small></td><td class="v"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span><span class="ea">EA</span></td></tr>
+          <tr><td class="feat">Rovo Chat 提示與回應內容掃描<span class="feat-en">（Rovo Chat prompt and response scanning）</span><small>阻擋或遮蔽出現於 AI 對話中的敏感資料</small></td><td class="v"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span></td></tr>
+          <tr><td class="feat">連接器資料安全<span class="feat-en">（Connector data security）</span><small>避免第三方來源的敏感資料被納入 Teamwork Graph</small></td><td class="v"><span class="dash" role="img" aria-label="未提供"></span></td><td class="v yes prem"><span class="tick" role="img" aria-label="支援">✓</span></td></tr>
 
           <tr class="grp"><th colspan="3" scope="colgroup">涵蓋範圍與計費</th></tr>
           <tr><td class="feat">支援的雲端產品<span class="feat-en">（Supported cloud products）</span><small>Standard 的控制作用於 Atlassian 帳號層，凡以該帳號登入的產品皆適用。<br>Premium 須讀取產品內的內容，掃描引擎目前僅涵蓋 Jira 與 Confluence。<br>Premium 疊加於 Standard 之上，其餘產品仍在 Standard 的管控範圍內。</small></td><td class="v v-list"><ul><li>Jira</li><li>JSM（Agent）</li><li>Confluence</li><li>Bitbucket</li><li>Trello</li><li>Statuspage</li></ul></td><td class="v v-list prem" style="color:var(--accent)"><ul><li>Jira</li><li>Confluence</li></ul></td></tr>
@@ -799,7 +799,7 @@
         <div class="cap-top"><span class="tag">Premium</span><svg class="cap-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="25" height="33" rx="3" fill="#123B5E"/><rect x="10" y="12" width="15" height="2.6" rx="1.3" fill="#FFFFFF" opacity=".75"/><rect x="10" y="18" width="15" height="2.6" rx="1.3" fill="#FFFFFF" opacity=".75"/><rect x="10" y="24" width="9" height="2.6" rx="1.3" fill="#FFFFFF" opacity=".75"/><circle cx="30" cy="29" r="9" fill="none" stroke="#FFA902" stroke-width="4"/><path d="M36.4 35.4 43 42" stroke="#FFA902" stroke-width="4" stroke-linecap="round"/></svg></div>
           <h3>內容掃描與自訂偵測規則</h3>
         <p>內容掃描提供 60 項以上內建偵測，涵蓋個人資料、金融資訊、憑證與健康資料，並以兩種模式運作：全站掃描對既有內容執行一次性盤點，即時掃描則於內容寫入當下判定。</p>
-        <p><b>內建偵測以國際通用格式為主</b>（信用卡號、雲端服務金鑰、美國社會安全號碼等）。台灣的身分證字號、健保卡號與統一編號不在預設清單內，須以自訂偵測規則建立。此項工作量需納入導入時程評估。另有兩項涵蓋限制：掃描不執行光學文字辨識，亦不涵蓋附件內容；以掃描檔形式流通文件的組織，實際覆蓋率會低於偵測項目數所呈現的水準。</p>
+        <p><b>內建偵測以國際通用格式為主</b>（信用卡號、雲端服務金鑰、美國社會安全號碼等）。台灣的身分證字號、健保卡號與統一編號不在預設清單內，須以自訂偵測規則建立。此項工作量需納入導入時程評估。另有兩項涵蓋限制：只掃描新上傳的附件，既有附件不在範圍內；圖片中的文字僅在啟用特定偵測時才會擷取。以掃描檔或舊附件形式流通文件的組織，實際覆蓋率會低於偵測項目數所呈現的水準。</p>
       </div>
 
       <div class="cap">
@@ -817,10 +817,10 @@
       </div>
 
       <div class="cap">
-        <div class="cap-top"><span class="tag">Premium · Early Access</span><svg class="cap-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 10v12c0 10-7 17-16 20-9-3-16-10-16-20V10Z" fill="#123B5E"/><path d="M24 13.5 26.9 20.6 34 23.5 26.9 26.4 24 33.5 21.1 26.4 14 23.5 21.1 20.6Z" fill="#FFA902"/></svg></div>
+        <div class="cap-top"><span class="tag">Premium</span><svg class="cap-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 10v12c0 10-7 17-16 20-9-3-16-10-16-20V10Z" fill="#123B5E"/><path d="M24 13.5 26.9 20.6 34 23.5 26.9 26.4 24 33.5 21.1 26.4 14 23.5 21.1 20.6Z" fill="#FFA902"/></svg></div>
           <h3>AI 治理</h3>
-        <p>兩項能力目前均屬 Early Access，官方產品頁另標示為 coming soon：Rovo Chat 的提示與回應內容掃描，可阻擋或遮蔽出現於 AI 對話中的敏感資料；連接器資料安全則避免第三方來源的敏感資料被納入 Teamwork Graph 的索引範圍。</p>
-        <p><b>Early Access 階段的功能不宜列為既有保障</b>；三道邊界怎麼設、哪些已正式提供，見<a href="#ai">AI 治理</a>。</p>
+        <p>依原廠 2026 年 12 月 11 日的社群公告，兩項能力已開放給 Guard Premium 客戶：Rovo Chat 的提示與回應內容掃描，可阻擋或遮蔽出現於 AI 對話中的敏感資料；連接器資料安全則避免第三方來源的敏感資料被納入 Teamwork Graph 的索引範圍。</p>
+        <p><b>連接器資料安全只掃描啟用之後才建立索引的內容</b>；三道邊界怎麼設，見<a href="#ai">AI 治理</a>。</p>
       </div>
 
     </div>
@@ -841,7 +841,7 @@
             <li>API token 的撤銷</li>
           </ul>
           <p class="al-meta"><b>組織洞察（Insights）</b>：每日／每月活躍使用者、授權使用狀況、已啟用兩步驗證或 SSO 的受管帳號比例。</p>
-          <p class="al-keep">保留期限：最多 180 天。</p>
+          <p class="al-keep">保留期限：訂閱 Guard 後為 365 天（自 2026 年 10 月 1 日起適用），未訂閱為 180 天。</p>
         </div>
         <div class="al-col">
           <div class="al-hd"><span class="tag">Premium</span><b>使用者活動日誌 + 進階整合</b></div>
@@ -854,7 +854,7 @@
             <li>異常行為事件（大量下載、非正常時段存取等）</li>
           </ul>
           <p class="al-meta"><b>更細緻的篩選</b>：可依使用者、產品、操作類型、時間區間交叉查詢。</p>
-          <p class="al-keep">保留期限：官方文件載明最多 180 天，未區分方案；更長期的留存需定期匯出或串流至 SIEM。</p>
+          <p class="al-keep">保留期限：訂閱 Guard 後為 365 天；超過一年的留存需定期匯出或串流至 SIEM。</p>
         </div>
       </div>
     </div>
@@ -1029,7 +1029,7 @@
         <dl class="ai-dl">
           <div><dt>情境</dt><dd>同仁在 Rovo Chat 提問，回答可能引用含個資或機密的頁面；也可能把憑證或客戶資料直接貼進提示。</dd></div>
           <div><dt>Guard 對應</dt><dd>Rovo Chat 提示與回應掃描：對話文字比對內容掃描的偵測規則，命中即阻擋或遮蔽，對話得以繼續。</dd></div>
-          <div><dt>狀態</dt><dd><div class="ai-status-row"><span class="ai-status ai-ea">Early Access</span><span class="pol-plan prem">Premium</span></div></dd></div>
+          <div><dt>狀態</dt><dd><div class="ai-status-row"><span class="ai-status ai-ea">已開放</span><span class="pol-plan prem">Premium</span></div></dd></div>
         </dl>
       </article>
 
@@ -1041,7 +1041,7 @@
           <div><dt>Guard 對應</dt><dd>分類標籤標出 Restricted 內容，資料安全政策限制其匯出、公開連結與應用程式存取；Rovo 依權限回答，收斂 Restricted 的檢視權限即縮小檢索範圍。connector data security 則在外部文件進入索引前比對偵測規則並阻擋。</dd></div>
           <div><dt>狀態</dt><dd>
             <div class="ai-status-row"><span class="ai-status-lb">分級與政策</span><span class="ai-status">正式提供</span><span class="pol-plan prem">Premium</span></div>
-            <div class="ai-status-row"><span class="ai-status-lb">connector data security</span><span class="ai-status ai-ea">Early Access</span><span class="pol-plan prem">Premium</span></div>
+            <div class="ai-status-row"><span class="ai-status-lb">connector data security</span><span class="ai-status ai-ea">已開放</span><span class="pol-plan prem">Premium</span></div>
           </dd></div>
         </dl>
       </article>
@@ -1070,7 +1070,7 @@
       </ol>
     </div>
 
-    <p class="note"><b>對應場景：</b>「Rovo 上線第二週，有同仁詢問本年度調薪級距」見<a href="#g-common">通用場景</a>；「開發團隊導入 AI 編碼助理」見<a href="#g-software">軟體開發場景</a>。Early Access 功能的可用性與範圍可能調整，正式導入前建議於試用期間驗證。</p>
+    <p class="note"><b>對應場景：</b>「Rovo 上線第二週，有同仁詢問本年度調薪級距」見<a href="#g-common">通用場景</a>；「開發團隊導入 AI 編碼助理」見<a href="#g-software">軟體開發場景</a>。新開放功能的範圍可能調整，正式導入前建議於試用期間驗證。</p>
   </section>
 
   <!-- CASES -->
@@ -1149,7 +1149,7 @@
               </div>
               <div class="case-col">
                 <h4><span class="tick sm" role="img" aria-label="已可覆蓋">✓</span> Guard Premium</h4>
-                <p>可運用內建的個人資料偵測，搭配<b>自訂規則</b>（例如台灣身分證字號格式），執行一次全站掃描並產出命中清單與所在頁面，後續可套用遮蔽或重新分類的修復動作。新增內容則於寫入當下即完成判定。<br><b>惟須先確認覆蓋範圍：</b>掃描不含光學文字辨識、不涵蓋附件內容，亦不支援 Confluence Whiteboard。若前述截圖為影像格式，本輪掃描無法涵蓋。</p>
+                <p>可運用內建的個人資料偵測，搭配<b>自訂規則</b>（例如台灣身分證字號格式），執行一次全站掃描並產出命中清單與所在頁面，後續可套用遮蔽或重新分類的修復動作。新增內容則於寫入當下即完成判定。<br><b>惟須先確認覆蓋範圍：</b>全站掃描不涵蓋既有附件，亦不支援 Confluence Whiteboard；只有新上傳的附件會被掃描。若前述截圖是過去上傳的影像檔，本輪掃描無法涵蓋。</p>
               </div>
             </div>
           </details>
@@ -1191,7 +1191,7 @@
               </div>
               <div class="case-col">
                 <h4><span class="tick sm" role="img" aria-label="已可覆蓋">✓</span> Guard Premium</h4>
-                <p>內容掃描可在 AI 導入前先行盤點出此類頁面並標示為 Restricted，管理者據此收斂頁面權限，Rovo 依權限回答的範圍隨之縮小；資料安全政策可同時禁止匯出與公開連結。另提供 Rovo Chat 的提示與回應掃描（<b>Early Access</b>），可於對話層阻擋或遮蔽敏感內容。三道邊界的設定順序見<a href="#ai">AI 治理</a>。</p>
+                <p>內容掃描可在 AI 導入前先行盤點出此類頁面並標示為 Restricted，管理者據此收斂頁面權限，Rovo 依權限回答的範圍隨之縮小；資料安全政策可同時禁止匯出與公開連結。另提供 Rovo Chat 的提示與回應掃描（Guard Premium），可於對話層阻擋或遮蔽敏感內容。三道邊界的設定順序見<a href="#ai">AI 治理</a>。</p>
               </div>
             </div>
           </details>
@@ -1400,7 +1400,7 @@
               </div>
               <div class="case-col">
                 <h4><span class="tick sm" role="img" aria-label="已可覆蓋">✓</span> Guard Premium</h4>
-                <p>文字形式的病歷號與檢驗數值可由自訂規則涵蓋，掃描後產出命中清單並套用遮蔽動作，新增內容則於寫入當下完成判定。<br><b>惟此處的邊界須於選型階段即予認知：</b>內容掃描不執行光學文字辨識、不涵蓋附件內容，亦不支援 Confluence Whiteboard。以截圖形式存在的檢驗報告，本輪掃描無法辨識，該部分仍須以流程管制與人工複查處理。</p>
+                <p>文字形式的病歷號與檢驗數值可由自訂規則涵蓋，掃描後產出命中清單並套用遮蔽動作，新增內容則於寫入當下完成判定。<br><b>惟此處的邊界須於選型階段即予認知：</b>內容掃描不涵蓋既有附件，亦不支援 Confluence Whiteboard；圖片中的文字僅在啟用特定偵測、且為新上傳的附件時才會擷取。過去以截圖形式上傳的檢驗報告，本輪掃描無法辨識，該部分仍須以流程管制與人工複查處理。</p>
               </div>
             </div>
           </details>
@@ -1712,7 +1712,7 @@
     <div class="price-grid">
       <div class="price">
         <div class="pl">Guard Standard</div>
-        <div class="amt"><sup>US$</sup>4.20</div>
+        <div class="amt"><sup>US$</sup>4.35</div>
         <div class="per">每位使用者／月 起（月繳，依人數級距遞減）</div>
         <ul>
           <li>已內含於 Cloud Enterprise，以及 Teamwork Collection 的 Premium 與 Enterprise 方案</li>
@@ -1723,7 +1723,7 @@
       </div>
       <div class="price hi">
         <div class="pl">Guard Premium</div>
-        <div class="amt"><sup>US$</sup>8.18</div>
+        <div class="amt"><sup>US$</sup>8.55</div>
         <div class="per">每位使用者／月 起（月繳，依人數級距遞減）</div>
         <ul>
           <li>已持有 Cloud Enterprise、Teamwork Collection Premium／Enterprise 或 Guard Standard 者，僅需補足價差</li>
@@ -1744,15 +1744,15 @@
         </thead>
         <tbody>
           <tr><td class="feat">1 – 10 人</td><td class="v">US$30 定額</td></tr>
-          <tr><td class="feat">11 – 250 人</td><td class="v">US$4.00</td></tr>
-          <tr><td class="feat">251 – 1,000 人</td><td class="v">US$3.20</td></tr>
-          <tr><td class="feat">1,001 – 5,000 人</td><td class="v">US$1.80</td></tr>
-          <tr><td class="feat">5,001 人以上</td><td class="v">US$1.20</td></tr>
+          <tr><td class="feat">11 – 250 人</td><td class="v">US$4.35</td></tr>
+          <tr><td class="feat">251 – 1,000 人</td><td class="v">US$3.45</td></tr>
+          <tr><td class="feat">1,001 – 5,000 人</td><td class="v">US$1.95</td></tr>
+          <tr><td class="feat">5,001 人以上</td><td class="v">US$1.30</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p class="note"><b>關於價格差異的說明：</b>Atlassian 產品頁目前標示 Standard 為每人每月 US$4.20 起、Premium 為 US$8.18 起，而授權常見問題的月繳級距表中，11 至 250 人區間為 US$4.00。兩處數據並不一致，實際金額請以官方定價計算工具與正式報價為準。年繳採級距總價制，須另行取得報價。</p>
+    <p class="note"><b>關於級距的算法：</b>月繳採累進級距，每一段的人數各自乘上該段的單價。以 300 人為例，前 250 人每人 US$4.35，後 50 人每人 US$3.45，月費共 US$1,260。上表為 Guard Standard 於 2026 年 12 月的月繳價格，Guard Premium 自每人每月 US$8.55 起。年繳依人數級距收固定年費，須另行取得報價；實際金額以官方定價計算工具與正式報價為準。</p>
   </section>
 
   <!-- ROLLOUT -->
@@ -1794,7 +1794,7 @@
           
         </div>
         <h3>SSO 與驗證政策</h3>
-        <p class="ro-goal">在 Admin Hub 以 SAML 或 OIDC 串接 IdP；先建立一組僅含 IT 團隊帳號的測試用 Authentication policy，確認登入無誤後，再將設定套用到預設政策。</p>
+        <p class="ro-goal">在 Atlassian Administration 以 SAML 串接 IdP；先建立一組僅含 IT 團隊帳號的測試用 Authentication policy，確認登入無誤後，再將設定套用到預設政策。</p>
         <dl class="ro-meta">
           <dt>前置條件</dt><dd>IdP 管理權限；步驟 1 已完成。</dd>
           <dt>風險與避免方式</dt><dd>直接對預設政策強制 SSO，IdP 設定一有錯誤即全員鎖帳。務必保留一個不走 SSO 的緊急管理帳號，放在獨立的 Authentication policy 中。</dd>
@@ -1920,7 +1920,7 @@
       </details>
       <details>
         <summary>資料外洩防護的偵測範圍有哪些已知限制？</summary>
-        <p>內容掃描目前針對頁面與議題的文字內容，有三項已知的涵蓋限制：不執行光學文字辨識、不涵蓋附件檔案內容，且尚未支援 Confluence Whiteboard。以掃描檔或附件形式流通敏感資料的組織，實際覆蓋率會低於偵測項目數所呈現的水準，此差距須於概念驗證階段實測確認。</p>
+        <p>內容掃描目前針對頁面與議題的文字內容，有三項已知的涵蓋限制：只掃描新上傳的附件（上限 5 MB，壓縮檔除外），既有附件不在範圍內；圖片中的文字僅在啟用特定偵測時才會擷取；尚未支援 Confluence Whiteboard。以掃描檔或舊附件形式流通敏感資料的組織，實際覆蓋率會低於偵測項目數所呈現的水準，此差距須於概念驗證階段實測確認。</p>
       </details>
       <details>
         <summary>取消訂閱後會產生哪些影響？</summary>
@@ -2060,7 +2060,7 @@
 
   <div class="ft-base">
     <p>© 2026 新加坡商鈦坦科技股份有限公司台灣分公司</p>
-    <p>本頁資訊最後更新於 <time datetime="2026-09-05">2026 年 9 月 5 日</time>，定價與功能可能異動，實際條件以官方報價為準。</p>
+    <p>本頁資訊最後更新於 <time datetime="2026-12-26">2026 年 12 月 26 日</time>，定價與功能可能異動，實際條件以官方報價為準。</p>
   </div>
 </footer>
 
